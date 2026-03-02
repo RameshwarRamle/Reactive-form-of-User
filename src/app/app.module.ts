@@ -18,7 +18,10 @@ import { NavbarComponent } from './shared/components/navbar/navbar.component';
 import{MatIconModule} from '@angular/material/icon';
 import{MatCardModule} from '@angular/material/card';
 import{MatChipsModule} from '@angular/material/chips';
-import { SpinnerService } from './shared/services/spinner.service';
+import { ProductDashboardComponent } from './Products/product-dashboard/product-dashboard.component';
+import { ProductFormComponent } from './Products/product-form/product-form.component';
+import { ProductCardComponent } from './Products/product-card/product-card.component';
+import {MatDividerModule} from '@angular/material/divider'
 
 @NgModule({
   declarations: [
@@ -27,7 +30,10 @@ import { SpinnerService } from './shared/services/spinner.service';
     UserFormComponent,
     SingleUserComponent,
     GetconfirmComponent,
-    NavbarComponent
+    NavbarComponent,
+    ProductDashboardComponent,
+    ProductFormComponent,
+    ProductCardComponent
   ],
   imports: [
     BrowserModule,
@@ -42,7 +48,8 @@ import { SpinnerService } from './shared/services/spinner.service';
     MatDialogModule,
     RouterModule,
     MatCardModule,
-    MatChipsModule
+    MatChipsModule,
+    MatDividerModule
 
   ],
   providers: [],

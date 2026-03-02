@@ -1,15 +1,31 @@
 <div class="container mt-5">
-    <div class="d-flex justify-content-end mb-2">
-        <button [routerLink]="'addform'"  mat-raised-button color="primary">Add User</button>
-    </div>
-    <div class="row mt-5">
-        <div class="col-md-6 offset-3">
-            <div class="card p-3 bg-warning">
-                <ul class="list-group">
-                    <li [routerLink]="['/users', user.userId ]" class="list-group-item text-center"
-                        *ngFor="let user of usersarr">{{user.userName}}</li>
-                </ul>
-            </div>
+  
+  <div class="d-flex justify-content-end mb-3">
+    <button [routerLink]="'/users/addform'" mat-raised-button color="primary">
+      Add User
+    </button>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-md-3 mb-3" *ngFor="let user of usersarr">
+      <div
+        class="card user-card text-center h-100"
+        [routerLink]="['/users', user.userId]"
+      >
+        <div class="card-body">
+         
+          <img
+            [src]="user.profileImage"
+            alt="profile"
+            class="rounded-circle mb-3 user-img"
+          />
+
+          
+          <h6 class="fw-bold mb-0">
+            {{ user.userName }}
+          </h6>
         </div>
+      </div>
     </div>
+  </div>
 </div>

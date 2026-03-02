@@ -21,15 +21,5 @@ export class SnackbarService {
     this.snackbar.open(message, 'Close', config)
   }
 
-  Error(message:string, duration:number = 3000){
-
-    const config = {
-      duration:duration,
-      horizontalPosition:this.horizontalPosition,
-      verticalPosition:this.verticalPosition,
-    }
-    this.snackbar.open(message, 'Close', config)
-  }
-
 
 }

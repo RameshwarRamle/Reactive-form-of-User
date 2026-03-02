@@ -10,8 +10,8 @@ export class UserService {
 
   constructor() {}
 
-  fetchallusers(): Observable<any> {
-    return of(this.usersarr);
+  fetchallusers():Observable<any>{
+    return of(this.usersarr)
   }
 
   newUser(val: any): Observable<any> {

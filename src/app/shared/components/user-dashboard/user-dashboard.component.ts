@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { UserService } from '../../services/user.service';
-import { SpinnerService } from '../../services/spinner.service';
-import { SnackbarService } from '../../services/snackbar.service';
+
 
 @Component({
   selector: 'app-user-dashboard',
@@ -13,25 +12,21 @@ export class UserDashboardComponent implements OnInit {
 
   constructor(
     private userservice: UserService,
-    private spinnerservice: SpinnerService,
   ) {}
 
   ngOnInit(): void {
     this.fetchallusers1();
   }
 
-  fetchallusers1() {
-    this.spinnerservice.show();
-
+  fetchallusers1(){
     this.userservice.fetchallusers().subscribe({
-      next: (res) => {
-        this.usersarr = res;
-        this.spinnerservice.hide()
-      },
-      error: (err) => {
-        console.error(err);
-        this.spinnerservice.hide();
-      },
-    });
+      next : (res =>{
+        this.usersarr = res
+      }),
+
+      error:(err =>{
+        console.log(err)
+      })
+    })
   }
 }

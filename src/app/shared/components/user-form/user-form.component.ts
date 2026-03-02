@@ -80,7 +80,6 @@ export class UserFormComponent implements OnInit {
       this.allskills.push(new FormControl(''));
     }
   }
-  
 
   handlesameaddress() {
     this.current.get('issame')?.valueChanges.subscribe((res) => {
@@ -93,15 +92,13 @@ export class UserFormComponent implements OnInit {
         });
         this.permanent.disable({ emitEvent: false });
       } else {
-        if(!this.isineditmode){
+        if (!this.isineditmode) {
           this.permanent.reset();
         }
         this.permanent.enable({ emitEvent: false });
-        
       }
     });
   }
-
 
   setSkills(skillsArr: string[]) {
     this.allskills.clear();
@@ -110,8 +107,6 @@ export class UserFormComponent implements OnInit {
       this.allskills.push(new FormControl(skill));
     });
   }
-
-
 
   onSubmit() {
     this.spinnerservice.show();
@@ -123,24 +118,19 @@ export class UserFormComponent implements OnInit {
 
       this.userservice.newUser(val).subscribe({
         next: (res) => {
-          console.log(res);
-          this.router.navigate(['users']);
+          this.spinnerservice.hide();
+          this.router.navigate(['/users']);
           this.snackbar.success(
             `User with Id ${val.userId} added successfully`,
           );
         },
 
         error: (err) => {
-          console.log(err);
-          this.spinnerservice.hide();
-          this.snackbar.success(err);
+          this.snackbar.success(err.message);
         },
-
       });
     }
   }
-
-
 
   onedituser() {
     this.userId = this.routes.snapshot.params['id'];
@@ -160,7 +150,7 @@ export class UserFormComponent implements OnInit {
           curr.state === perm.state &&
           curr.country === perm.country &&
           curr.zipcode === perm.zipcode;
-        this.current.get('issame')?.setValue(issame, {emitEvent:true});
+        this.current.get('issame')?.setValue(issame, { emitEvent: true });
       });
     } else {
       this.isineditmode = false;
@@ -174,17 +164,16 @@ export class UserFormComponent implements OnInit {
 
       this.userservice.updateuser(val).subscribe({
         next: (res) => {
+          this.spinnerservice.hide();
           console.log(res);
-          this.router.navigate(['users']);
+          this.router.navigate(['/users']);
           this.snackbar.success(
-            `User with Id ${res.userId} Updated successfully`,
+            `User with Id ${this.userId} updated successfully`,
           );
         },
 
         error: (err) => {
-          console.log(err);
-          this.spinnerservice.hide();
-          this.snackbar.success(err);
+          this.snackbar.success(err.message);
         },
       });
     }

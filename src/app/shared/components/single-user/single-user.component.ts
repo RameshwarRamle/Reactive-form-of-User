@@ -20,7 +20,7 @@ export class SingleUserComponent implements OnInit {
     private dialog: MatDialog,
     private router: Router,
     private spinner: SpinnerService,
-    private snackbar:SnackbarService
+    private snackbar: SnackbarService,
   ) {}
 
   ngOnInit(): void {
@@ -42,6 +42,7 @@ export class SingleUserComponent implements OnInit {
   }
 
   onRemove() {
+    this.spinner.show()
     let matconfig = new MatDialogConfig();
     matconfig.data = 'Are you Sure You want to remove this User';
     matconfig.width = '400px';
@@ -51,22 +52,22 @@ export class SingleUserComponent implements OnInit {
       .afterClosed()
       .subscribe({
         next: (res) => {
-          this.spinner.show();
           if (res) {
+            this.spinner.hide();
             this.userservice.removeuser(this.userId).subscribe((res) => {
               console.log(res);
-              this.router.navigate(['users']);
-              this.snackbar.success(`User with Id ${this.userId} deleted successfully`)
+              this.router.navigate(['/users']);
+              this.snackbar.success(
+                `User with Id ${this.userId} deleted successfully`,
+              );
             });
           }
         },
 
-        error:(err) =>{
-          console.log(err)
-          this.spinner.hide()
+        error: (err) => {
+          console.log(err);
+          this.spinner.hide();
         },
-
-       
       });
   }
 }
